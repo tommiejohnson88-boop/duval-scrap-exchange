@@ -2417,6 +2417,7 @@
             localStorage.setItem('duval_sponsor_banners_v1', JSON.stringify(cachedSponsorConfig));
           } catch (e) {}
           applySponsorBanners();
+          loadSponsorSlotEditor();
         }
       } catch (e) {}
     }
@@ -2567,21 +2568,22 @@
       applySponsorBanners();
 
       if (msg) {
+        msg.style.color = 'var(--gold)';
         msg.textContent = 'Saving to Cloud...';
         msg.style.opacity = '1';
       }
 
       try {
-        await fetch(`${SB_REST_URL}/flash_specials`, {
+        const res = await fetch(`${SB_REST_URL}/flash_specials`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
             'apikey': SB_API_KEY,
             'Authorization': `Bearer ${SB_API_KEY}`,
-            'Prefer': 'return=minimal'
+            'Prefer': 'return=representation'
           },
           body: JSON.stringify({
-            yard_id: 'system',
+            yard_id: 'quickstop',
             yard_name: 'Sponsor Ad Manager',
             metal_id: 'sponsor_config',
             metal_name: JSON.stringify(cfg),
@@ -2590,14 +2592,20 @@
             is_active: true
           })
         });
+        if (!res.ok) {
+          const errText = await res.text();
+          throw new Error(errText || `HTTP ${res.status}`);
+        }
         if (msg) {
+          msg.style.color = 'var(--green)';
           msg.textContent = '✓ Saved & Live on All Phones!';
-          setTimeout(() => { msg.style.opacity = '0'; }, 2500);
+          setTimeout(() => { msg.style.opacity = '0'; }, 3000);
         }
       } catch (e) {
+        console.error('Sponsor cloud save failed:', e);
         if (msg) {
-          msg.textContent = '✓ Saved Locally!';
-          setTimeout(() => { msg.style.opacity = '0'; }, 2500);
+          msg.style.color = '#ef4444';
+          msg.textContent = '⚠ Cloud Sync Error — Saved on This Device Only';
         }
       }
     }
