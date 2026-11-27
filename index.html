@@ -13,10 +13,10 @@
   <meta name="apple-mobile-web-app-title" content="Duval Scrap">
 
   <!-- Real Static Web App Manifest (Required by Chrome/Android for Native App Install) -->
-  <link rel="manifest" href="./manifest.json?v=17">
+  <link rel="manifest" href="./manifest.json?v=19">
 
-  <link rel="icon" type="image/png" sizes="192x192" href="./duval-icon-192.png">
-  <link rel="apple-touch-icon" href="./duval-icon-192.png">
+  <link rel="icon" type="image/png" href="./logo.png?v=19">
+  <link rel="apple-touch-icon" href="./logo.png?v=19">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -105,11 +105,11 @@
 
     .brand-logo-box img {
       position: absolute;
-      inset: 4px;
-      width: calc(100% - 8px);
-      height: calc(100% - 8px);
-      object-fit: contain;
-      border-radius: 7px;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
       opacity: 0;
       transition: opacity 0.3s ease;
     }
@@ -856,7 +856,7 @@
         <svg class="icon-lg" style="color:var(--gold);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h18"/>
         </svg>
-        <img id="driverAppLogo" src="./duval-header.png" alt="Duval Scrap Logo" onload="this.classList.add('loaded')" onerror="this.remove()">
+        <img id="driverAppLogo" src="./logo.png?v=19" alt="Duval Scrap Logo" onload="this.classList.add('loaded')" onerror="this.remove()">
       </div>
       <div class="brand-title-wrap">
         <h1>Duval Scrap <span class="live-pill">Live</span></h1>
@@ -946,24 +946,25 @@
   <main class="main-wrap">
 
     <!-- SPONSOR ZONE 1: ABOVE-THE-FOLD FEATURED DUVAL LIFESTYLE PARTNER (904 CULTURE) -->
-    <a href="https://904culture.com" target="_blank" rel="noopener noreferrer" class="sponsor-banner"
+    <a id="sponsorZone1Card" href="https://904culture.com" target="_blank" rel="noopener noreferrer" class="sponsor-banner"
        style="border: 2px solid #f59e0b; border-left: 6px solid #f59e0b;">
       <div style="display:flex; align-items:center; gap:12px; min-width:0;">
-        <div style="width:44px; height:44px; border-radius:11px; background:#090d14; border:1.5px solid #f59e0b; display:flex; flex-direction:column; align-items:center; justify-content:center; flex-shrink:0; line-height:1;">
+        <div id="sponsorZone1IconBox" style="width:44px; height:44px; border-radius:11px; background:#090d14; border:1.5px solid #f59e0b; display:flex; flex-direction:column; align-items:center; justify-content:center; flex-shrink:0; line-height:1; position:relative; overflow:hidden;">
           <span class="font-mono" style="font-size:13px; font-weight:900; color:#f59e0b;">904</span>
           <span style="font-size:7px; font-weight:900; color:#ffffff; letter-spacing:0.6px; margin-top:2px;">CULTURE</span>
+          <img id="sponsorZone1LogoImg" src="" alt="Sponsor Logo" style="display:none; position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#ffffff; padding:3px;">
         </div>
         <div style="min-width:0;">
           <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-            <span class="sponsor-pill" style="background:#fef3c7; color:#b45309; border:1px solid #fcd34d;">Duval Partner</span>
-            <span style="font-size:13px; font-weight:900; color:#090d14; letter-spacing:-0.2px;">904 Culture™ • Raised in Duval™ Streetwear</span>
+            <span id="sponsorZone1Pill" class="sponsor-pill" style="background:#fef3c7; color:#b45309; border:1px solid #fcd34d;">Duval Partner</span>
+            <span id="sponsorZone1Title" style="font-size:13px; font-weight:900; color:#090d14; letter-spacing:-0.2px;">904 Culture™ • Raised in Duval™ Streetwear</span>
           </div>
-          <p style="font-size:11px; color:#374151; font-weight:600; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+          <p id="sponsorZone1Desc" style="font-size:11px; color:#374151; font-weight:600; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
             Built by the River Collection • Heavyweight Tees, Hoodies &amp; Duval Heritage Gear
           </p>
         </div>
       </div>
-      <span class="sponsor-cta" style="background:#090d14; color:#f59e0b;">Shop Drop ➔</span>
+      <span id="sponsorZone1Cta" class="sponsor-cta" style="background:#090d14; color:#f59e0b;">Shop Drop ➔</span>
     </a>
 
     <!-- A. 30-DAY MARKET TREND SECTION (DUVAL YARD MEDIAN VS LIVE GLOBAL EXCHANGE) -->
@@ -1079,25 +1080,26 @@
     </section>
 
     <!-- SPONSOR ZONE 2: MID-FEED CONTRACTOR & HAULER GROWTH BANNER (904 DIGITAL SOLUTIONS) -->
-    <a href="https://904digitalsolutions.com" target="_blank" rel="noopener noreferrer" class="sponsor-banner"
+    <a id="sponsorZone2Card" href="https://904digitalsolutions.com" target="_blank" rel="noopener noreferrer" class="sponsor-banner"
        style="border: 2px solid #0284c7; border-left: 6px solid #0284c7;">
       <div style="display:flex; align-items:center; gap:12px; min-width:0;">
-        <div style="width:44px; height:44px; border-radius:11px; background:#0369a1; display:flex; align-items:center; justify-content:center; flex-shrink:0; color:#ffffff;">
+        <div id="sponsorZone2IconBox" style="width:44px; height:44px; border-radius:11px; background:#0369a1; display:flex; align-items:center; justify-content:center; flex-shrink:0; color:#ffffff; position:relative; overflow:hidden;">
           <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/><path d="m7 10 3 3 7-7"/>
           </svg>
+          <img id="sponsorZone2LogoImg" src="" alt="Sponsor Logo" style="display:none; position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#ffffff; padding:3px;">
         </div>
         <div style="min-width:0;">
           <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-            <span class="sponsor-pill" style="background:#e0f2fe; color:#0369a1; border:1px solid #bae6fd;">Pro Growth Partner</span>
-            <span style="font-size:13px; font-weight:900; color:#090d14; letter-spacing:-0.2px;">904 Digital Solutions™ • Websites, Local SEO &amp; AI</span>
+            <span id="sponsorZone2Pill" class="sponsor-pill" style="background:#e0f2fe; color:#0369a1; border:1px solid #bae6fd;">Pro Growth Partner</span>
+            <span id="sponsorZone2Title" style="font-size:13px; font-weight:900; color:#090d14; letter-spacing:-0.2px;">904 Digital Solutions™ • Websites, Local SEO &amp; AI</span>
           </div>
-          <p style="font-size:11px; color:#374151; font-weight:600; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+          <p id="sponsorZone2Desc" style="font-size:11px; color:#374151; font-weight:600; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
             Turn Your Trucking, Demolition, HVAC or Contracting Business Into a 24/7 Lead Engine
           </p>
         </div>
       </div>
-      <span class="sponsor-cta" style="background:#0284c7; color:#ffffff;">Get Leads ➔</span>
+      <span id="sponsorZone2Cta" class="sponsor-cta" style="background:#0284c7; color:#ffffff;">Get Leads ➔</span>
     </a>
 
     <!-- C. DUVAL DAILY METAL & PRICE BOARD -->
@@ -1150,25 +1152,26 @@
     </section>
 
     <!-- SPONSOR ZONE 3: FOOTER LEADERSHIP & BUSINESS DEVELOPMENT BANNER (LEADERS LEAD CHANGE) -->
-    <a href="https://leadersleadchange.org" target="_blank" rel="noopener noreferrer" class="sponsor-banner"
+    <a id="sponsorZone3Card" href="https://leadersleadchange.org" target="_blank" rel="noopener noreferrer" class="sponsor-banner"
        style="border: 2px solid #059669; border-left: 6px solid #059669;">
       <div style="display:flex; align-items:center; gap:12px; min-width:0;">
-        <div style="width:44px; height:44px; border-radius:11px; background:#065f46; display:flex; align-items:center; justify-content:center; flex-shrink:0; color:#34d399;">
+        <div id="sponsorZone3IconBox" style="width:44px; height:44px; border-radius:11px; background:#065f46; display:flex; align-items:center; justify-content:center; flex-shrink:0; color:#34d399; position:relative; overflow:hidden;">
           <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
           </svg>
+          <img id="sponsorZone3LogoImg" src="" alt="Sponsor Logo" style="display:none; position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#ffffff; padding:3px;">
         </div>
         <div style="min-width:0;">
           <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-            <span class="sponsor-pill" style="background:#d1fae5; color:#065f46; border:1px solid #a7f3d0;">Executive Partner</span>
-            <span style="font-size:13px; font-weight:900; color:#090d14; letter-spacing:-0.2px;">Leaders Lead Change • The Unseen Machinery of Leadership</span>
+            <span id="sponsorZone3Pill" class="sponsor-pill" style="background:#d1fae5; color:#065f46; border:1px solid #a7f3d0;">Executive Partner</span>
+            <span id="sponsorZone3Title" style="font-size:13px; font-weight:900; color:#090d14; letter-spacing:-0.2px;">Leaders Lead Change • The Unseen Machinery of Leadership</span>
           </div>
-          <p style="font-size:11px; color:#374151; font-weight:600; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+          <p id="sponsorZone3Desc" style="font-size:11px; color:#374151; font-weight:600; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
             Field Guide, Trust Systems &amp; Crew Leadership by Tommie B. Johnson III, MBA
           </p>
         </div>
       </div>
-      <span class="sponsor-cta" style="background:#059669; color:#ffffff;">Explore ➔</span>
+      <span id="sponsorZone3Cta" class="sponsor-cta" style="background:#059669; color:#ffffff;">Explore ➔</span>
     </a>
 
   </main>
@@ -1309,17 +1312,95 @@
 
   <!-- 9. IT CONSOLE & LIVE MARKET API SETTINGS MODAL -->
   <div id="itConsoleModal" class="modal-overlay">
-    <div class="modal-box" style="max-width:460px;">
+    <div class="modal-box" style="max-width:520px;">
       <div class="modal-header">
-        <h3 style="font-size:14px; font-weight:900; color:#fff;">IT Console &amp; Global Exchange Feed</h3>
+        <h3 style="font-size:14px; font-weight:900; color:#fff;">IT Console &amp; Sponsor Ad Manager</h3>
         <button onclick="closeItConsoleModal()" class="close-btn">✕</button>
       </div>
       <div class="modal-body font-mono" style="font-size:11px; color:#d1d5db;">
         <div style="padding:10px; background:var(--card-inner); border:1px solid var(--border); border-radius:10px; display:flex; flex-direction:column; gap:6px;">
-          <div>App Build: <span style="color:var(--gold); font-weight:800;">v18-SponsorBannersLive</span></div>
+          <div>App Build: <span style="color:var(--gold); font-weight:800;">v19-SponsorAdManager</span></div>
           <div>Yard Sync: <span style="color:var(--green);">Supabase Cloud REST (2s Poll)</span></div>
           <div>Global Ticker: <span id="globalApiStatusText" style="color:#38bdf8;">Live Commodity Feed Active</span></div>
           <div>Install State: <span id="pwaStatusTelemetry" style="color:var(--gold);">Checking Browser...</span></div>
+        </div>
+
+        <!-- SPONSOR & AD BANNER MANAGER CONSOLE -->
+        <div style="padding:12px; background:var(--card-inner); border:1px solid rgba(245, 158, 11, 0.45); border-radius:12px; display:flex; flex-direction:column; gap:10px; font-family:'Inter',sans-serif;">
+          <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--border); padding-bottom:6px;">
+            <span style="font-size:11px; font-weight:900; color:var(--gold); text-transform:uppercase; letter-spacing:0.4px;">📢 Sponsor &amp; Ad Banner Manager</span>
+            <button onclick="resetSponsorDefaults()" style="background:none; border:none; color:var(--text-muted); font-size:10px; font-weight:700; cursor:pointer; text-decoration:underline;">Reset Defaults</button>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <label style="font-size:10px; font-weight:800; color:#9ca3af; text-transform:uppercase;">Select Ad Placement Slot:</label>
+            <select id="sponsorSlotSelect" onchange="loadSponsorSlotEditor()" style="padding:7px 10px; font-size:12px;">
+              <option value="1">Slot 1 • Top Featured Banner (Above 30-Day Trend)</option>
+              <option value="2">Slot 2 • Mid-Feed Banner (Below Drop Calculator)</option>
+              <option value="3">Slot 3 • Footer Partner Banner (Below Statutes)</option>
+            </select>
+          </div>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; padding:6px 10px; background:#0d121a; border:1px solid var(--border); border-radius:8px;">
+            <span style="font-size:11px; font-weight:700; color:#e5e7eb;">Banner Visibility Status:</span>
+            <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; font-size:11px; font-weight:800; color:var(--green);">
+              <input type="checkbox" id="sponsorSlotActive" checked style="width:15px; height:15px; accent-color:#10b981;">
+              <span>Active &amp; Live</span>
+            </label>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <div>
+              <label style="font-size:10px; font-weight:800; color:#9ca3af; display:block; margin-bottom:3px;">Badge Pill:</label>
+              <input type="text" id="sponsorSlotPill" placeholder="e.g. Duval Partner" style="padding:6px 8px; font-size:11px;">
+            </div>
+            <div>
+              <label style="font-size:10px; font-weight:800; color:#9ca3af; display:block; margin-bottom:3px;">Button Label:</label>
+              <input type="text" id="sponsorSlotCta" placeholder="e.g. Shop Drop ➔" style="padding:6px 8px; font-size:11px;">
+            </div>
+          </div>
+
+          <div>
+            <label style="font-size:10px; font-weight:800; color:#9ca3af; display:block; margin-bottom:3px;">Headline Title:</label>
+            <input type="text" id="sponsorSlotTitle" placeholder="Sponsor headline..." style="padding:6px 8px; font-size:11px;">
+          </div>
+
+          <div>
+            <label style="font-size:10px; font-weight:800; color:#9ca3af; display:block; margin-bottom:3px;">Sub-Headline / Offer Description:</label>
+            <input type="text" id="sponsorSlotDesc" placeholder="Offer details..." style="padding:6px 8px; font-size:11px;">
+          </div>
+
+          <div>
+            <label style="font-size:10px; font-weight:800; color:#9ca3af; display:block; margin-bottom:3px;">Destination URL (https://...):</label>
+            <input type="text" id="sponsorSlotUrl" placeholder="https://..." style="padding:6px 8px; font-size:11px;">
+          </div>
+
+          <div style="padding:8px 10px; background:#0d121a; border:1px solid var(--border); border-radius:10px; display:flex; flex-direction:column; gap:6px;">
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <label style="font-size:10px; font-weight:800; color:#9ca3af; text-transform:uppercase;">Approved Sponsor Logo:</label>
+              <button type="button" onclick="clearSponsorLogoField()" style="background:none; border:none; color:#ef4444; font-size:10px; font-weight:800; cursor:pointer;">Remove Logo</button>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <div style="width:42px; height:42px; border-radius:9px; background:#ffffff; border:1px solid var(--border-light); display:flex; align-items:center; justify-content:center; overflow:hidden; flex-shrink:0;">
+                <img id="sponsorLogoPreviewThumb" src="" alt="" style="display:none; width:100%; height:100%; object-fit:contain; padding:2px;">
+                <span id="sponsorLogoNoPreview" style="font-size:9px; font-weight:800; color:#6b7280; text-align:center; line-height:1.1;">No<br>Logo</span>
+              </div>
+              <div style="flex:1; display:flex; flex-direction:column; gap:4px; min-width:0;">
+                <label style="display:inline-flex; align-items:center; justify-content:center; gap:5px; padding:6px 10px; background:#1f2937; border:1px dashed var(--gold); border-radius:8px; color:var(--gold); font-size:11px; font-weight:800; cursor:pointer;">
+                  <span>📁 Upload Approved Logo (PNG/JPG)</span>
+                  <input type="file" id="sponsorLogoFileInput" accept="image/*" onchange="handleSponsorLogoFileUpload(event)" style="display:none;">
+                </label>
+                <input type="text" id="sponsorSlotLogoUrl" oninput="updateSponsorLogoPreview(this.value)" placeholder="Or paste direct image URL (https://...)" style="padding:5px 8px; font-size:10px;">
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:2px;">
+            <span id="sponsorSaveMsg" style="font-size:11px; font-weight:800; color:var(--green); opacity:0; transition:opacity 0.2s;">✓ Banner Updated!</span>
+            <button onclick="saveSponsorSlotChanges()" class="btn-gold" style="padding:7px 14px; font-size:11px; margin-left:auto;">
+              Save &amp; Apply Banner
+            </button>
+          </div>
         </div>
 
         <div style="padding:10px; background:var(--card-inner); border:1px solid rgba(56, 189, 248, 0.35); border-radius:10px; display:flex; flex-direction:column; gap:6px;">
@@ -1333,6 +1414,9 @@
 
         <button onclick="playNotificationAudio()" class="btn-sub" style="width:100%; justify-content:center; padding:10px;">
           🔊 Test Audio Alert Chime
+        </button>
+        <button onclick="forceAppCacheReload()" class="btn-sub" style="width:100%; justify-content:center; padding:10px; border-color:rgba(16,185,129,0.5); color:var(--green);">
+          🔄 Force Sync Latest App &amp; Logos
         </button>
         <a href="./yard_terminal.html" target="_blank" class="btn-gold" style="width:100%; justify-content:center; text-decoration:none; padding:10px;">
           Open Scale House Terminal Kiosk ➔
@@ -1423,6 +1507,39 @@
     </div>
   </div>
 
+  <!-- 11B. FIRST-VISIT QR SCAN WELCOME & INSTALL POPUP -->
+  <div id="qrWelcomeInstallModal" class="modal-overlay" style="backdrop-filter: blur(8px);">
+    <div class="modal-box" style="max-width:410px; border: 2px solid rgba(245, 158, 11, 0.55); text-align:center;">
+      <div class="modal-body" style="padding: 24px 20px 18px 20px; align-items:center; gap:14px;">
+        <div style="width:68px; height:68px; border-radius:18px; background:rgba(245, 158, 11, 0.14); border:2px solid rgba(245, 158, 11, 0.5); display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.6);">
+          <svg style="width:32px; height:32px; color:var(--gold);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h18"/>
+          </svg>
+          <img src="./logo.png?v=19" alt="Duval Scrap" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:16px;" onload="this.style.opacity=1" onerror="this.remove()">
+        </div>
+
+        <div>
+          <span class="live-pill" style="margin-bottom:6px; display:inline-block;">Jacksonville, FL • Official App</span>
+          <h3 style="font-size:18px; font-weight:900; color:#fff; letter-spacing:-0.3px;">Duval Scrap &amp; Metals Exchange</h3>
+          <p style="font-size:12px; color:#d1d5db; margin-top:6px; line-height:1.5;">
+            Download &amp; install the official app to your home screen for <strong style="color:#fff;">full-screen live scale rates</strong>, instant surge alerts, and the truck haul calculator.
+          </p>
+        </div>
+
+        <button onclick="acceptQrWelcomeInstall()" class="btn-gold" style="width:100%; justify-content:center; padding:13px 16px; font-size:14px; border-radius:12px;">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>
+          </svg>
+          <span>Download &amp; Install App</span>
+        </button>
+
+        <button onclick="dismissQrWelcomeModal()" style="background:none; border:none; color:var(--text-muted); font-size:11px; font-weight:700; cursor:pointer; padding:4px 8px; text-decoration:underline;">
+          Continue in Browser First
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- 12. APPLICATION SCRIPT -->
   <script>
     let deferredInstallPrompt = null;
@@ -1471,11 +1588,6 @@
         return;
       }
 
-      if (isRunningInPreviewIframe()) {
-        const opened = window.open(PRODUCTION_APP_URL, '_blank', 'noopener,noreferrer');
-        if (opened) return;
-      }
-
       const inIframe = isRunningInPreviewIframe();
       const breakoutBox = document.getElementById('iframeBreakoutBox');
       if (breakoutBox) {
@@ -1503,6 +1615,19 @@
     function closeInstallGuideModal() {
       const modal = document.getElementById('installGuideModal');
       if (modal) modal.style.display = 'none';
+    }
+
+    function dismissQrWelcomeModal() {
+      const modal = document.getElementById('qrWelcomeInstallModal');
+      if (modal) modal.style.display = 'none';
+      try {
+        sessionStorage.setItem('duval_qr_welcome_seen', '1');
+      } catch (e) {}
+    }
+
+    function acceptQrWelcomeInstall() {
+      dismissQrWelcomeModal();
+      triggerAppInstall();
     }
 
     function copyAppLink() {
@@ -1558,7 +1683,7 @@
     let lastProcessedAlertTimestamp = null;
     let activeTrendIdx = 0;
 
-    // Live Global Commodity Exchange State (Updated from live market feeds)
+    // Live Global Commodity Exchange State
     let globalMarketQuotes = {
       copper: { symbol: 'COMEX COPPER (HG)', price: 5.12, unit: '/lb', changePct: 1.42 },
       aluminum: { symbol: 'LME ALUMINUM', price: 1.21, unit: '/lb', changePct: 0.85 },
@@ -1586,7 +1711,6 @@
       orangepark: { quickstop: 14.5, berman: 15.2, jmr: 13.8, cmc: 10.4, tmr: 11.6 }
     };
 
-    // 30-Day Market Trend Profiles: Duval Yard Median (dotted) vs Live Global Market Benchmark (solid blue)
     const marketTrendProfiles = [
       {
         metalId: 'bare_bright',
@@ -2213,12 +2337,293 @@
       if (keyInp) {
         try { keyInp.value = localStorage.getItem('duval_metals_api_key') || ''; } catch (e) {}
       }
+      loadSponsorSlotEditor();
       if (m) m.style.display = 'flex';
     }
 
     function closeItConsoleModal() {
       const m = document.getElementById('itConsoleModal');
       if (m) m.style.display = 'none';
+    }
+
+    const DEFAULT_SPONSOR_CONFIG = {
+      1: {
+        active: true,
+        pill: 'Duval Partner',
+        title: '904 Culture™ • Raised in Duval™ Streetwear',
+        desc: 'Built by the River Collection • Heavyweight Tees, Hoodies & Duval Heritage Gear',
+        cta: 'Shop Drop ➔',
+        url: 'https://904culture.com',
+        logo: ''
+      },
+      2: {
+        active: true,
+        pill: 'Pro Growth Partner',
+        title: '904 Digital Solutions™ • Websites, Local SEO & AI',
+        desc: 'Turn Your Trucking, Demolition, HVAC or Contracting Business Into a 24/7 Lead Engine',
+        cta: 'Get Leads ➔',
+        url: 'https://904digitalsolutions.com',
+        logo: ''
+      },
+      3: {
+        active: true,
+        pill: 'Executive Partner',
+        title: 'Leaders Lead Change • The Unseen Machinery of Leadership',
+        desc: 'Field Guide, Trust Systems & Crew Leadership by Tommie B. Johnson III, MBA',
+        cta: 'Explore ➔',
+        url: 'https://leadersleadchange.org',
+        logo: ''
+      }
+    };
+
+    let cachedSponsorConfig = null;
+
+    function getSponsorConfig() {
+      if (cachedSponsorConfig) return cachedSponsorConfig;
+      try {
+        const raw = localStorage.getItem('duval_sponsor_banners_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          cachedSponsorConfig = {
+            1: { ...DEFAULT_SPONSOR_CONFIG[1], ...(parsed[1] || {}) },
+            2: { ...DEFAULT_SPONSOR_CONFIG[2], ...(parsed[2] || {}) },
+            3: { ...DEFAULT_SPONSOR_CONFIG[3], ...(parsed[3] || {}) }
+          };
+          return cachedSponsorConfig;
+        }
+      } catch (e) {}
+      cachedSponsorConfig = JSON.parse(JSON.stringify(DEFAULT_SPONSOR_CONFIG));
+      return cachedSponsorConfig;
+    }
+
+    async function hydrateSponsorConfigFromCloud() {
+      try {
+        const res = await fetch(`${SB_REST_URL}/flash_specials?metal_id=eq.sponsor_config&order=created_at.desc&limit=1`, {
+          headers: {
+            'apikey': SB_API_KEY,
+            'Authorization': `Bearer ${SB_API_KEY}`
+          }
+        });
+        if (!res.ok) return;
+        const rows = await res.json();
+        if (rows && rows.length > 0 && rows[0].metal_name) {
+          const cloudParsed = JSON.parse(rows[0].metal_name);
+          cachedSponsorConfig = {
+            1: { ...DEFAULT_SPONSOR_CONFIG[1], ...(cloudParsed[1] || {}) },
+            2: { ...DEFAULT_SPONSOR_CONFIG[2], ...(cloudParsed[2] || {}) },
+            3: { ...DEFAULT_SPONSOR_CONFIG[3], ...(cloudParsed[3] || {}) }
+          };
+          try {
+            localStorage.setItem('duval_sponsor_banners_v1', JSON.stringify(cachedSponsorConfig));
+          } catch (e) {}
+          applySponsorBanners();
+        }
+      } catch (e) {}
+    }
+
+    function applySponsorBanners() {
+      const cfg = getSponsorConfig();
+      [1, 2, 3].forEach(slot => {
+        const item = cfg[slot];
+        const card = document.getElementById(`sponsorZone${slot}Card`);
+        const pill = document.getElementById(`sponsorZone${slot}Pill`);
+        const title = document.getElementById(`sponsorZone${slot}Title`);
+        const desc = document.getElementById(`sponsorZone${slot}Desc`);
+        const cta = document.getElementById(`sponsorZone${slot}Cta`);
+        const logoImg = document.getElementById(`sponsorZone${slot}LogoImg`);
+
+        if (card) {
+          card.style.display = item.active ? 'flex' : 'none';
+          if (item.url) card.href = item.url;
+        }
+        if (pill) pill.textContent = item.pill;
+        if (title) title.textContent = item.title;
+        if (desc) desc.textContent = item.desc;
+        if (cta) cta.textContent = item.cta;
+        if (logoImg) {
+          if (item.logo && item.logo.trim() !== '') {
+            logoImg.src = item.logo.trim();
+            logoImg.style.display = 'block';
+            logoImg.onerror = () => { logoImg.style.display = 'none'; };
+          } else {
+            logoImg.removeAttribute('src');
+            logoImg.style.display = 'none';
+          }
+        }
+      });
+    }
+
+    function updateSponsorLogoPreview(srcVal) {
+      const thumb = document.getElementById('sponsorLogoPreviewThumb');
+      const noPrev = document.getElementById('sponsorLogoNoPreview');
+      const clean = (srcVal || '').trim();
+      if (thumb && noPrev) {
+        if (clean) {
+          thumb.src = clean;
+          thumb.style.display = 'block';
+          noPrev.style.display = 'none';
+          thumb.onerror = () => {
+            thumb.style.display = 'none';
+            noPrev.style.display = 'block';
+          };
+        } else {
+          thumb.removeAttribute('src');
+          thumb.style.display = 'none';
+          noPrev.style.display = 'block';
+        }
+      }
+    }
+
+    function clearSponsorLogoField() {
+      const urlInp = document.getElementById('sponsorSlotLogoUrl');
+      const fileInp = document.getElementById('sponsorLogoFileInput');
+      if (urlInp) urlInp.value = '';
+      if (fileInp) fileInp.value = '';
+      updateSponsorLogoPreview('');
+    }
+
+    function handleSponsorLogoFileUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxDim = 128;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.clearRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          const optimizedDataUrl = canvas.toDataURL('image/png', 0.85);
+          const urlInp = document.getElementById('sponsorSlotLogoUrl');
+          if (urlInp) urlInp.value = optimizedDataUrl;
+          updateSponsorLogoPreview(optimizedDataUrl);
+        };
+        img.src = evt.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function loadSponsorSlotEditor() {
+      const slot = document.getElementById('sponsorSlotSelect')?.value || '1';
+      const cfg = getSponsorConfig()[slot];
+      if (!cfg) return;
+
+      const activeChk = document.getElementById('sponsorSlotActive');
+      const pillInp = document.getElementById('sponsorSlotPill');
+      const titleInp = document.getElementById('sponsorSlotTitle');
+      const descInp = document.getElementById('sponsorSlotDesc');
+      const ctaInp = document.getElementById('sponsorSlotCta');
+      const urlInp = document.getElementById('sponsorSlotUrl');
+      const logoInp = document.getElementById('sponsorSlotLogoUrl');
+      const fileInp = document.getElementById('sponsorLogoFileInput');
+
+      if (activeChk) activeChk.checked = cfg.active !== false;
+      if (pillInp) pillInp.value = cfg.pill || '';
+      if (titleInp) titleInp.value = cfg.title || '';
+      if (descInp) descInp.value = cfg.desc || '';
+      if (ctaInp) ctaInp.value = cfg.cta || '';
+      if (urlInp) urlInp.value = cfg.url || '';
+      if (logoInp) logoInp.value = cfg.logo || '';
+      if (fileInp) fileInp.value = '';
+      updateSponsorLogoPreview(cfg.logo || '');
+    }
+
+    async function saveSponsorSlotChanges() {
+      const slot = document.getElementById('sponsorSlotSelect')?.value || '1';
+      const cfg = getSponsorConfig();
+      const msg = document.getElementById('sponsorSaveMsg');
+
+      const updatedSlotData = {
+        active: document.getElementById('sponsorSlotActive')?.checked ?? true,
+        pill: (document.getElementById('sponsorSlotPill')?.value || '').trim() || DEFAULT_SPONSOR_CONFIG[slot].pill,
+        title: (document.getElementById('sponsorSlotTitle')?.value || '').trim() || DEFAULT_SPONSOR_CONFIG[slot].title,
+        desc: (document.getElementById('sponsorSlotDesc')?.value || '').trim() || DEFAULT_SPONSOR_CONFIG[slot].desc,
+        cta: (document.getElementById('sponsorSlotCta')?.value || '').trim() || DEFAULT_SPONSOR_CONFIG[slot].cta,
+        url: (document.getElementById('sponsorSlotUrl')?.value || '').trim() || DEFAULT_SPONSOR_CONFIG[slot].url,
+        logo: (document.getElementById('sponsorSlotLogoUrl')?.value || '').trim()
+      };
+
+      cfg[slot] = updatedSlotData;
+      cachedSponsorConfig = cfg;
+
+      try {
+        localStorage.setItem('duval_sponsor_banners_v1', JSON.stringify(cfg));
+      } catch (e) {}
+
+      applySponsorBanners();
+
+      if (msg) {
+        msg.textContent = 'Saving to Cloud...';
+        msg.style.opacity = '1';
+      }
+
+      try {
+        await fetch(`${SB_REST_URL}/flash_specials`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': SB_API_KEY,
+            'Authorization': `Bearer ${SB_API_KEY}`,
+            'Prefer': 'return=minimal'
+          },
+          body: JSON.stringify({
+            yard_id: 'system',
+            yard_name: 'Sponsor Ad Manager',
+            metal_id: 'sponsor_config',
+            metal_name: JSON.stringify(cfg),
+            price: 0,
+            ends_at: new Date(Date.now() + 31536000000).toISOString(),
+            is_active: true
+          })
+        });
+        if (msg) {
+          msg.textContent = '✓ Saved & Live on All Phones!';
+          setTimeout(() => { msg.style.opacity = '0'; }, 2500);
+        }
+      } catch (e) {
+        if (msg) {
+          msg.textContent = '✓ Saved Locally!';
+          setTimeout(() => { msg.style.opacity = '0'; }, 2500);
+        }
+      }
+    }
+
+    async function resetSponsorDefaults() {
+      cachedSponsorConfig = JSON.parse(JSON.stringify(DEFAULT_SPONSOR_CONFIG));
+      try {
+        localStorage.setItem('duval_sponsor_banners_v1', JSON.stringify(cachedSponsorConfig));
+      } catch (e) {}
+      loadSponsorSlotEditor();
+      applySponsorBanners();
+      await saveSponsorSlotChanges();
+    }
+
+    async function forceAppCacheReload() {
+      try {
+        if ('caches' in window) {
+          const names = await caches.keys();
+          await Promise.all(names.map(n => caches.delete(n)));
+        }
+        if ('serviceWorker' in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map(r => r.unregister()));
+        }
+      } catch (e) {}
+      window.location.href = window.location.pathname + '?v=' + Date.now();
     }
 
     function openYardDashModal() {
@@ -2233,85 +2638,61 @@
     }
 
     function calculateYardDash() {
-      const list = document.getElementById('yardDashResultsList');
-      const summaryEl = document.getElementById('dashManifestSummary');
-      const bestLabel = document.getElementById('dashBestNetLabel');
-      if (!list) return;
-
       const origin = document.getElementById('dashOriginSelect')?.value || 'downtown';
-      const mpg = Math.max(4, parseFloat(document.getElementById('dashMpgInput')?.value) || 16);
-      const gasPrice = Math.max(0.5, parseFloat(document.getElementById('dashGasInput')?.value) || 3.25);
+      const mpg = Math.max(1, parseFloat(document.getElementById('dashMpgInput')?.value) || 16);
+      const gasPrice = Math.max(0, parseFloat(document.getElementById('dashGasInput')?.value) || 3.25);
+      const listEl = document.getElementById('yardDashResultsList');
+      const sumEl = document.getElementById('dashManifestSummary');
+      const bestEl = document.getElementById('dashBestNetLabel');
 
-      const itemsToCalc = manifestItems.length > 0 ? manifestItems : [{ id: 'bare_bright', weight: 100 }];
-      if (summaryEl) {
-        const totalLbs = itemsToCalc.reduce((acc, i) => acc + (parseFloat(i.weight) || 0), 0);
-        summaryEl.textContent = `${itemsToCalc.length} grade(s) • ${totalLbs.toLocaleString()} lbs total`;
+      if (sumEl) {
+        const totalLbs = manifestItems.reduce((acc, i) => acc + (parseFloat(i.weight) || 0), 0);
+        sumEl.textContent = `${manifestItems.length} item${manifestItems.length === 1 ? '' : 's'} (${totalLbs.toLocaleString()} lbs)`;
       }
 
-      const ranked = yardsMeta.map(y => {
+      if (!listEl) return;
+      listEl.innerHTML = '';
+
+      const results = yardsMeta.map(y => {
         let gross = 0;
-        itemsToCalc.forEach(item => {
-          const metal = metalsCatalog.find(m => m.id === item.id);
-          if (metal && item.weight > 0) {
-            gross += metal[y.key] * item.weight;
+        manifestItems.forEach(item => {
+          const m = metalsCatalog.find(x => x.id === item.id);
+          if (m && item.weight > 0) {
+            gross += (m[y.key] || 0) * item.weight;
           }
         });
+        const oneWay = (jaxOneWayMiles[origin] && jaxOneWayMiles[origin][y.key]) || 5.0;
+        const roundTrip = oneWay * 2;
+        const fuelCost = (roundTrip / mpg) * gasPrice;
+        const net = gross - fuelCost;
+        const status = liveYardStatuses[y.key] || 'Scales Open';
+        return { yard: y, gross, roundTrip, fuelCost, net, status };
+      }).sort((a, b) => b.net - a.net);
 
-        const oneWay = (jaxOneWayMiles[origin] && jaxOneWayMiles[origin][y.key]) || 8.0;
-        const roundTripMiles = oneWay * 2;
-        const fuelCost = (roundTripMiles / mpg) * gasPrice;
+      if (bestEl && results.length > 0) {
+        bestEl.textContent = `${results[0].yard.name} ($${results[0].net.toFixed(2)} Net)`;
+      }
 
-        const statusStr = (liveYardStatuses[y.key] || 'Scales Open').toLowerCase();
-        let waitPenalty = 0;
-        let statusTag = 'Scales Open (0m wait)';
-        if (statusStr.includes('break') || statusStr.includes('closed')) {
-          waitPenalty = 25.00;
-          statusTag = 'Scale Break (-$25 delay)';
-        } else if (statusStr.includes('line') || statusStr.includes('busy') || statusStr.includes('15m')) {
-          waitPenalty = 8.00;
-          statusTag = 'Heavy Line (-$8 delay)';
-        }
-
-        const netProfit = gross - fuelCost - waitPenalty;
-        return {
-          ...y,
-          gross,
-          roundTripMiles,
-          fuelCost,
-          waitPenalty,
-          statusTag,
-          netProfit
-        };
-      }).sort((a, b) => b.netProfit - a.netProfit);
-
-      list.innerHTML = '';
-      ranked.forEach((r, idx) => {
-        const isBest = idx === 0;
+      results.forEach((r, idx) => {
+        const isFirst = idx === 0 && r.gross > 0;
         const row = document.createElement('div');
-        row.className = `manifest-yard-result ${isBest ? 'winning' : ''}`;
-        row.style.flexDirection = 'column';
-        row.style.alignItems = 'stretch';
-        row.style.gap = '4px';
+        row.className = `manifest-yard-result ${isFirst ? 'winning' : ''}`;
         row.innerHTML = `
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <div style="display:flex; align-items:center; gap:6px;">
-              <span class="font-mono" style="font-size:11px; font-weight:900; color:${isBest ? 'var(--gold)' : 'var(--text-muted)'};">#${idx + 1}</span>
-              <strong style="font-size:13px; color:${isBest ? '#fff' : '#e5e7eb'};">${r.name}</strong>
-              ${isBest ? '<span class="winner-badge" style="margin:0;">Best Net</span>' : ''}
+          <div>
+            <div style="font-size:12px; font-weight:800; color:${isFirst ? 'var(--gold)' : '#fff'};">
+              #${idx + 1} ${r.yard.name}
             </div>
-            <span class="font-mono" style="font-size:15px; font-weight:900; color:${isBest ? 'var(--green)' : '#fff'};">$${r.netProfit.toFixed(2)}</span>
+            <div class="font-mono" style="font-size:10px; color:var(--text-muted);">
+              Gross $${r.gross.toFixed(2)} • ${r.roundTrip.toFixed(1)} mi RT (-$${r.fuelCost.toFixed(2)} gas) • ${r.status}
+            </div>
           </div>
-          <div class="font-mono" style="display:flex; justify-content:space-between; font-size:10px; color:var(--text-muted);">
-            <span>Gross: $${r.gross.toFixed(2)} | Fuel (${r.roundTripMiles.toFixed(1)} mi): -$${r.fuelCost.toFixed(2)}</span>
-            <span style="color:${r.waitPenalty > 0 ? '#f59e0b' : 'var(--green)'};">${r.statusTag}</span>
+          <div style="text-align:right;">
+            <div class="font-mono" style="font-size:14px; font-weight:900; color:${isFirst ? 'var(--green)' : '#fff'};">$${r.net.toFixed(2)}</div>
+            <div style="font-size:9px; color:var(--text-muted);">Net Cash</div>
           </div>
         `;
-        list.appendChild(row);
+        listEl.appendChild(row);
       });
-
-      if (bestLabel && ranked.length > 0) {
-        bestLabel.textContent = `${ranked[0].name} ($${ranked[0].netProfit.toFixed(2)} net)`;
-      }
     }
 
     function dismissFlashBanner() {
@@ -2320,181 +2701,137 @@
     }
 
     function shareViaSms() {
-      const msg = encodeURIComponent("Install the Duval County live scrap prices & haul calculator app: " + PRODUCTION_APP_URL);
+      const url = isRunningInPreviewIframe() ? PRODUCTION_APP_URL : window.location.href.split('?')[0];
+      const msg = encodeURIComponent(`Check live Jacksonville scrap metal prices across all 5 yards on Duval Scrap Exchange: ${url}`);
       window.location.href = `sms:?&body=${msg}`;
     }
 
-    async function fetchLiveRatesFromDb() {
-      try {
-        const start = performance.now();
-        const res = await fetch(`${SB_REST_URL}/metals?select=*`, {
-          headers: { 'apikey': SB_API_KEY, 'Authorization': `Bearer ${SB_API_KEY}` }
-        });
-        const elapsed = Math.round(performance.now() - start);
-        const lat = document.getElementById('telemetryLatency');
-        if (lat) lat.textContent = `${elapsed}ms`;
-
-        if (!res.ok) return;
-        const rows = await res.json();
-        if (rows && rows.length > 0) {
-          rows.forEach(row => {
-            const m = metalsCatalog.find(item => item.id === row.id);
-            if (m) {
-              if (row.quickstop_rate !== undefined) m.quickstop = parseFloat(row.quickstop_rate);
-              if (row.berman_rate !== undefined) m.berman = parseFloat(row.berman_rate);
-              if (row.jmr_rate !== undefined) m.jmr = parseFloat(row.jmr_rate);
-              if (row.cmc_rate !== undefined) m.cmc = parseFloat(row.cmc_rate);
-              if (row.tmr_rate !== undefined) m.tmr = parseFloat(row.tmr_rate);
-            }
-          });
-          recalculatePayouts();
-          renderScrapBoard();
-          calculateManifestTotals();
-          applyMarketTrendProfile(activeTrendIdx);
-        }
-      } catch (e) {}
-    }
-
-    async function fetchLiveYardStatusesFromDb() {
-      try {
-        const res = await fetch(`${SB_REST_URL}/yards?select=id,status`, {
-          headers: { 'apikey': SB_API_KEY, 'Authorization': `Bearer ${SB_API_KEY}` }
-        });
-        if (!res.ok) return;
-        const rows = await res.json();
-        if (rows && rows.length > 0) {
-          rows.forEach(row => {
-            if (row.status) liveYardStatuses[row.id] = row.status;
-            const pill = document.getElementById(`yardStatus_${row.id}`);
-            if (pill && row.status) {
-              pill.textContent = row.status;
-              const lower = row.status.toLowerCase();
-              if (lower.includes('break') || lower.includes('closed')) {
-                pill.style.background = 'rgba(239, 68, 68, 0.15)';
-                pill.style.color = '#ef4444';
-                pill.style.borderColor = 'rgba(239, 68, 68, 0.4)';
-              } else if (lower.includes('line') || lower.includes('busy') || lower.includes('15m')) {
-                pill.style.background = 'rgba(245, 158, 11, 0.15)';
-                pill.style.color = '#f59e0b';
-                pill.style.borderColor = 'rgba(245, 158, 11, 0.4)';
-              } else {
-                pill.style.background = 'var(--green-bg)';
-                pill.style.color = 'var(--green)';
-                pill.style.borderColor = 'rgba(16, 185, 129, 0.4)';
-              }
-            }
-          });
-        }
-      } catch (e) {}
-    }
-
-    async function pollLiveDatabase() {
-      try {
-        const res = await fetch(`${SB_REST_URL}/flash_specials?select=*&order=created_at.desc&limit=1`, {
-          headers: { 'apikey': SB_API_KEY, 'Authorization': `Bearer ${SB_API_KEY}` }
-        });
-        if (!res.ok) return;
-        const rows = await res.json();
-        if (rows && rows.length > 0) {
-          const alert = rows[0];
-          if (!lastProcessedAlertTimestamp) {
-            lastProcessedAlertTimestamp = alert.created_at;
-            return;
-          }
-          if (alert.created_at !== lastProcessedAlertTimestamp) {
-            lastProcessedAlertTimestamp = alert.created_at;
-            playNotificationAudio();
-            const dot = document.getElementById('alertBellDot');
-            if (dot) dot.style.display = 'block';
-
-            if (alert.metal_id === 'ping') {
-              logAlertItem('⚡ Terminal Ping', `${alert.yard_name} tested live communication desk.`, alert.created_at);
-            } else if (alert.metal_id === 'status_update') {
-              fetchLiveYardStatusesFromDb();
-              logAlertItem('🚦 Scale Status', `${alert.yard_name} updated gate status to ${alert.metal_name}.`, alert.created_at);
-            } else if (alert.metal_id === 'price_batch') {
-              fetchLiveRatesFromDb();
-              logAlertItem('📋 Rates Published', `${alert.yard_name} published a new morning price sheet.`, alert.created_at);
-            } else {
-              const b = document.getElementById('flashSpecialBanner');
-              const y = document.getElementById('flashSpecialYard');
-              const t = document.getElementById('flashSpecialText');
-              if (b && y && t) {
-                y.textContent = alert.yard_name;
-                t.textContent = `${alert.metal_name} boosted to $${parseFloat(alert.price).toFixed(2)}/lb!`;
-                b.style.display = 'block';
-              }
-              logAlertItem(`🔥 Flash: ${alert.metal_name}`, `${alert.yard_name} paying $${parseFloat(alert.price).toFixed(2)}/lb!`, alert.created_at);
-              fetchLiveRatesFromDb();
-            }
-          }
-        }
-      } catch (e) {}
-    }
-
-    function logAlertItem(title, desc, time) {
-      const history = document.getElementById('alertHistoryList');
-      if (!history) return;
-      const el = document.createElement('div');
-      el.style.cssText = "padding:10px; background:var(--card-inner); border:1px solid rgba(245,158,11,0.4); border-radius:10px;";
-      el.innerHTML = `
-        <div style="display:flex; justify-content:space-between; margin-bottom:2px;">
-          <strong style="color:var(--gold);">${title}</strong>
-          <span style="font-size:10px; color:var(--text-muted);">${new Date(time).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})}</span>
+    function appendAlertHistoryItem(title, bodyText) {
+      const list = document.getElementById('alertHistoryList');
+      if (!list) return;
+      const item = document.createElement('div');
+      item.style.cssText = 'padding:10px; background:var(--card-inner); border:1px solid rgba(245,158,11,0.4); border-radius:10px;';
+      item.innerHTML = `
+        <div style="display:flex; justify-content:space-between; margin-bottom:3px;">
+          <strong style="color:var(--gold); font-size:11px;">${title}</strong>
+          <span class="font-mono" style="font-size:10px; color:var(--text-muted);">${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
         </div>
-        <div style="color:#d1d5db;">${desc}</div>
+        <div style="color:#e5e7eb; font-size:11px;">${bodyText}</div>
       `;
-      history.prepend(el);
+      list.prepend(item);
+      const dot = document.getElementById('alertBellDot');
+      if (dot) dot.style.display = 'block';
+    }
+
+    async function syncLiveMarketFromSupabase() {
+      const t0 = performance.now();
+      try {
+        const [metalsRes, yardsRes, alertsRes] = await Promise.all([
+          fetch(`${SB_REST_URL}/metals?select=*`, {
+            headers: { 'apikey': SB_API_KEY, 'Authorization': `Bearer ${SB_API_KEY}` }
+          }),
+          fetch(`${SB_REST_URL}/public_yards?select=id,status`, {
+            headers: { 'apikey': SB_API_KEY, 'Authorization': `Bearer ${SB_API_KEY}` }
+          }),
+          fetch(`${SB_REST_URL}/flash_specials?is_active=eq.true&order=created_at.desc&limit=5`, {
+            headers: { 'apikey': SB_API_KEY, 'Authorization': `Bearer ${SB_API_KEY}` }
+          })
+        ]);
+
+        const latencyEl = document.getElementById('telemetryLatency');
+        if (latencyEl) latencyEl.textContent = `${Math.max(12, Math.round(performance.now() - t0))}ms`;
+
+        if (metalsRes.ok) {
+          const rows = await metalsRes.json();
+          if (Array.isArray(rows) && rows.length > 0) {
+            rows.forEach(r => {
+              const m = metalsCatalog.find(item => item.id === r.id);
+              if (m) {
+                if (r.quickstop_rate != null) m.quickstop = parseFloat(r.quickstop_rate);
+                if (r.berman_rate != null) m.berman = parseFloat(r.berman_rate);
+                if (r.jmr_rate != null) m.jmr = parseFloat(r.jmr_rate);
+                if (r.cmc_rate != null) m.cmc = parseFloat(r.cmc_rate);
+                if (r.tmr_rate != null) m.tmr = parseFloat(r.tmr_rate);
+              }
+            });
+            recalculatePayouts();
+            renderScrapBoard();
+            applyMarketTrendProfile(activeTrendIdx);
+          }
+        }
+
+        if (yardsRes.ok) {
+          const yRows = await yardsRes.json();
+          if (Array.isArray(yRows)) {
+            yRows.forEach(y => {
+              if (y.id && y.status) {
+                liveYardStatuses[y.id] = y.status;
+                const badge = document.getElementById(`yardStatus_${y.id}`);
+                if (badge) badge.textContent = y.status;
+              }
+            });
+          }
+        }
+
+        if (alertsRes.ok) {
+          const aRows = await alertsRes.json();
+          if (Array.isArray(aRows) && aRows.length > 0) {
+            const latest = aRows.find(a => a.metal_id !== 'sponsor_config');
+            if (latest && latest.created_at && latest.created_at !== lastProcessedAlertTimestamp) {
+              const isInitialLoad = lastProcessedAlertTimestamp === null;
+              lastProcessedAlertTimestamp = latest.created_at;
+              const isExpired = latest.ends_at && new Date(latest.ends_at).getTime() < Date.now();
+              if (!isExpired && latest.metal_id !== 'status_update' && latest.metal_id !== 'price_batch' && latest.metal_id !== 'ping' && latest.price > 0) {
+                const banner = document.getElementById('flashSpecialBanner');
+                const yEl = document.getElementById('flashSpecialYard');
+                const tEl = document.getElementById('flashSpecialText');
+                if (yEl) yEl.textContent = latest.yard_name || 'Jacksonville Yard';
+                if (tEl) tEl.textContent = `${latest.metal_name} boosted to $${parseFloat(latest.price).toFixed(2)}/lb!`;
+                if (banner) banner.style.display = 'block';
+              }
+              if (!isInitialLoad) {
+                playNotificationAudio();
+                appendAlertHistoryItem(latest.yard_name || 'Scale Alert', `${latest.metal_name}${latest.price > 0 ? ` ($${parseFloat(latest.price).toFixed(2)}/lb)` : ''}`);
+              }
+            }
+          }
+        }
+      } catch (e) {}
+    }
+
+    function registerPwaServiceWorker() {
+      try {
+        if (!isRunningInPreviewIframe() && 'serviceWorker' in navigator) {
+          navigator.serviceWorker.register('./sw.js?v=19').catch(() => {});
+        }
+        const statusEl = document.getElementById('pwaStatusTelemetry');
+        const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        if (isStandalone) {
+          const btn = document.getElementById('installAppBtn');
+          if (btn) btn.style.display = 'none';
+          if (statusEl) statusEl.textContent = 'Running as Installed App';
+        } else if (statusEl && !deferredInstallPrompt) {
+          statusEl.textContent = isRunningInPreviewIframe() ? 'Preview Frame (Open Link to Install)' : 'Ready (Browser Menu / Install)';
+        }
+      } catch (e) {}
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      try {
-        if ('serviceWorker' in navigator && !isRunningInPreviewIframe() && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
-          navigator.serviceWorker.register('./sw.js').then((reg) => {
-            reg.update();
-            const statusEl = document.getElementById('pwaStatusTelemetry');
-            if (statusEl && !deferredInstallPrompt) statusEl.textContent = 'Service Worker Active (v16)';
-          }).catch(() => {});
-
-          let refreshing = false;
-          navigator.serviceWorker.addEventListener('controllerchange', () => {
-            if (!refreshing) {
-              refreshing = true;
-              window.location.reload();
-            }
-          });
-        }
-      } catch (e) {}
-
-      if (isRunningInPreviewIframe()) {
-        const lbl = document.getElementById('installBtnLabel');
-        const statusEl = document.getElementById('pwaStatusTelemetry');
-        if (lbl) lbl.textContent = 'Open & Install App';
-        if (statusEl) statusEl.textContent = 'Preview Iframe (Tap Install to Launch)';
-      }
-
-      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-      if (isStandalone) {
-        const btn = document.getElementById('installAppBtn');
-        const statusEl = document.getElementById('pwaStatusTelemetry');
-        if (btn) btn.style.display = 'none';
-        if (statusEl) statusEl.textContent = 'Running Installed';
-      }
-
       populateMetalDropdowns();
       recalculatePayouts();
       renderScrapBoard();
-      updateManifestBadge();
       renderGlobalMarketTicker();
       applyMarketTrendProfile(0);
-      fetchLiveRatesFromDb();
-      fetchLiveYardStatusesFromDb();
+      applySponsorBanners();
+      hydrateSponsorConfigFromCloud();
+      syncLiveMarketFromSupabase();
       fetchLiveGlobalCommodities();
-      setInterval(pollLiveDatabase, 2000);
-      setInterval(fetchLiveYardStatusesFromDb, 10000);
-      setInterval(fetchLiveGlobalCommodities, 45000);
+      registerPwaServiceWorker();
+
       setInterval(rotateMarketTrendChart, 6000);
-      document.body.addEventListener('click', () => initAudio(), { once: true });
+      setInterval(syncLiveMarketFromSupabase, 2500);
+      setInterval(hydrateSponsorConfigFromCloud, 15000);
+      setInterval(fetchLiveGlobalCommodities, 60000);
     });
   </script>
 </body>
