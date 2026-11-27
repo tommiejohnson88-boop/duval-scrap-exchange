@@ -1,9 +1,11 @@
-const CACHE_NAME = 'duval-scrap-v16-white-banners';
+const CACHE_NAME = 'duval-scrap-v17-branding';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
-  './manifest.json',
-  './logo.png'
+  './manifest.json?v=17',
+  './duval-header.png',
+  './duval-icon-192.png',
+  './duval-icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {
